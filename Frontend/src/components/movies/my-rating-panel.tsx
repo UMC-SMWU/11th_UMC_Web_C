@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import { useState, type SubmitEvent } from "react";
 import type { MemberRating } from "@/api/members/models";
 import { useMyRatingsQuery } from "@/hooks/use-my-ratings-query";
@@ -7,7 +7,7 @@ import {
   useDeleteRatingMutation,
   useUpdateRatingMutation,
 } from "@/hooks/use-rating-mutations";
-import { useAuthStore } from "@/stores/auth-store";
+import { useAccessToken } from "@/hooks/use-access-token";
 import { cn } from "@/utils/cn";
 
 interface MyRatingFormProps {
@@ -123,7 +123,7 @@ interface MyRatingPanelProps {
 }
 
 export function MyRatingPanel({ movieId }: MyRatingPanelProps) {
-  const accessToken = useAuthStore((state) => state.accessToken);
+  const accessToken = useAccessToken();
   const myRatingsQuery = useMyRatingsQuery();
 
   // 이 영화에 대한 내 평점만 주는 API가 없어서, 내 평점 목록에서 찾아요.
@@ -147,7 +147,7 @@ export function MyRatingPanel({ movieId }: MyRatingPanelProps) {
             로그인하면 평점을 남길 수 있어요.
           </p>
           <Link
-            to="/login"
+            href="/login"
             className="flex h-[42px] items-center justify-center rounded-lg bg-[#17191E] text-[14px] font-extrabold text-white"
           >
             로그인하러 가기

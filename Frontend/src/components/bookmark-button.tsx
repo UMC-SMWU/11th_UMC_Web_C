@@ -1,10 +1,10 @@
-import { useNavigate } from "@tanstack/react-router";
+import { useRouter } from "next/navigation";
 import { useFavoritesQuery } from "../hooks/use-favorite-queries";
 import {
   useAddFavoriteMutation,
   useRemoveFavoriteMutation,
 } from "../hooks/use-favorite-mutations";
-import { useAuthStore } from "../stores/auth-store";
+import { useAccessToken } from "../hooks/use-access-token";
 import { cn } from "../utils/cn";
 
 interface BookmarkButtonProps {
@@ -13,8 +13,8 @@ interface BookmarkButtonProps {
 }
 
 export function BookmarkButton({ movieId, className }: BookmarkButtonProps) {
-  const navigate = useNavigate();
-  const accessToken = useAuthStore((state) => state.accessToken);
+  const router = useRouter();
+  const accessToken = useAccessToken();
 
   // 화면의 모든 카드가 같은 즐겨찾기 목록 query를 함께 사용해요.
   const favoritesQuery = useFavoritesQuery();
@@ -30,7 +30,7 @@ export function BookmarkButton({ movieId, className }: BookmarkButtonProps) {
   const handleClick = () => {
     if (!accessToken) {
       alert("로그인이 필요해요.");
-      navigate({ to: "/login" });
+      router.push("/login");
       return;
     }
     if (isPending) return;

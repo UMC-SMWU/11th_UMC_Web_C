@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import Link from "next/link";
 import type { TmdbMovie } from "../../api/movies/models";
 import { formatReleaseDate } from "../../utils/movies/format-movie";
 import { getTmdbPosterUrl } from "../../utils/movies/tmdb-image";
@@ -13,7 +13,7 @@ export default function MovieCard({ movie }: MovieCardProps) {
   return (
     <div className="flex flex-col">
       <div className="relative">
-        <Link to="/movies/$movieId" params={{ movieId: String(movie.id) }}>
+        <Link href={`/movies/${movie.id}`}>
           <MovieImage
             src={getTmdbPosterUrl(movie.poster_path)}
             alt={movie.title}
