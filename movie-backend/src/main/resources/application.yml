@@ -1,0 +1,25 @@
+# 모든 환경이 함께 쓰는 설정입니다. 환경마다 달라지는 값은 application-{profile}.yml에 둡니다.
+spring:
+  application:
+    name: umcine-movie
+  profiles:
+    default: local # SPRING_PROFILES_ACTIVE가 없으면 로컬 설정을 사용합니다.
+  jpa:
+    hibernate:
+      ddl-auto: validate # 앱이 시작할 때 테이블을 만들거나 지우지 않고, 스키마와 엔티티가 맞는지만 확인합니다.
+    open-in-view: false
+  jackson:
+    deserialization:
+      accept-float-as-int: false
+      fail-on-unknown-properties: true
+server:
+  error:
+    include-message: always
+app:
+  cors:
+    enabled: ${CORS_ENABLED:true}
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+
+jwt:
+  secret: ${JWT_SECRET}
+  access-expiration: ${JWT_ACCESS_EXPIRATION:3600}
