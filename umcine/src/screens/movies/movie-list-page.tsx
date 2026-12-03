@@ -16,7 +16,7 @@ export function MovieListPage() {
   const router = useRouter();
   return (
     <main className="mx-auto w-full max-w-7xl flex-1 px-5 pt-7 pb-9 xl:px-0">
-      <h1 className="mb-5 text-3xl font-bold">영화 목록</h1>
+      <h1 className="mb-5 text-3xl font-bold">지금 인기 있는 영화</h1>
       <MovieListResults key={page} page={page} onPageChange={(nextPage) => router.push(`/?page=${nextPage}`)} />
     </main>
   );
