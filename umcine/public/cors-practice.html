@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>실습 0 · CORS 확인</title>
+<style>body{font:16px/1.7 system-ui;margin:40px auto;padding:20px;max-width:760px;background:#f5f6f9;color:#191b20}button{padding:12px 18px;background:#2563eb;color:white;border:0;border-radius:8px;cursor:pointer}pre{white-space:pre-wrap;background:white;border:1px solid #ddd;padding:20px;border-radius:10px}code{overflow-wrap:anywhere}</style>
+<h1>실습 0 · CORS 확인</h1>
+<p>화면 출처: <code id="origin"></code></p>
+<p>GET <code>http://localhost:8080/members/nickname/noco</code></p>
+<button id="request">닉네임 API 호출</button>
+<pre id="result" aria-live="polite">버튼을 누르면 실제 fetch 요청을 보냅니다.</pre>
+<p>개발자 도구 Console과 Network에서도 결과를 확인하세요.</p>
+<script>
+document.querySelector('#origin').textContent=location.origin;
+document.querySelector('#request').onclick=async()=>{
+ const output=document.querySelector('#result');output.textContent='요청 중…';
+ try {
+  const response=await fetch('http://localhost:8080/members/nickname/noco');
+  const data=await response.text();
+  output.textContent='HTTP '+response.status+'\n'+data;
+ } catch(error) {
+  console.error(error);
+  output.textContent=error.name+': '+error.message+'\n응답을 읽지 못했습니다. Console의 CORS 오류와 서버 실행 상태를 확인하세요.';
+ }
+};
+</script>
+</html>
