@@ -1,0 +1,16 @@
+# 운영(EC2): RDS MySQL에 연결하고, 외부 요청을 받을 수 있게 모든 네트워크 주소에서 엽니다.
+# DB 주소·계정·비밀번호와 JWT 키는 EC2 실행 환경의 환경변수로만 전달합니다.
+spring:
+  datasource:
+    url: jdbc:mysql://${DB_HOST}:${DB_PORT:3306}/${DB_NAME:umc_movie}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+  jpa:
+    hibernate:
+      ddl-auto: validate # 운영 데이터는 앱 시작 시 자동으로 바꾸지 않습니다.
+server:
+  address: 0.0.0.0
+  port: ${PORT:8080}
+app:
+  cors:
+    allowed-origins: ${CORS_ORIGINS:https://umcine-huijeanjang.vercel.app,http://localhost:5173}
